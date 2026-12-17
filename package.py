@@ -3,7 +3,7 @@ import zipfile,subprocess as sp,os
 base=P('Portable');dirs=set();lines=[]
 with zipfile.ZipFile('MatrixStudio-Portable.zip','w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
  for f in base.rglob('*'):
-  if not f.is_file() or f.relative_to(base).parts[0] in ('TestOutput','Data'):continue
+  if not f.is_file() or f.name=='icon.o' or f.relative_to(base).parts[0] in ('TestOutput','Data'):continue
   z.write(f,P('MatrixStudio')/f.relative_to(base))
   if f.name=='portable.ini':continue
   lines.append('Delete "$INSTDIR\\'+str(f.relative_to(base))+'"')

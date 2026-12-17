@@ -1,0 +1,26 @@
+name: 故障报告 / Bug report
+description: 帮助我们复现异常 / Report a reproducible problem
+body:
+  - type: markdown
+    attributes:
+      value: 请使用虚构内容。不要附带真实票据、登录二维码、数据库或私人路径。 Use synthetic examples only.
+  - type: input
+    id: version
+    attributes:
+      label: 版本与环境 / Version and environment
+      placeholder: v2.0.0 · Windows 11 x64 · Portable
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 包括码制、输入示例与参数 / Include symbology, sample text and parameters.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期与实际结果 / Expected vs actual
+    validations:
+      required: true

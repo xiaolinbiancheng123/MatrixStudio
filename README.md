@@ -1,4 +1,14 @@
+![矩阵工坊](docs/cover.png)
+
 # 矩阵工坊 · Matrix Studio Desktop 2
+
+[English](README.en.md) · [下载 Windows 版](https://github.com/xiaolinbiancheng123/MatrixStudio/releases/latest) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/xiaolinbiancheng123/MatrixStudio/issues/new/choose) · [参与开发](CONTRIBUTING.md)
+
+**免安装**：下载 `MatrixStudio-Portable.zip`，完整解压后运行 `MatrixStudio.exe`。**安装版**：运行 `MatrixStudio-Setup.exe`。两个版本都是 Windows x64，未签名，可用 `Get-FileHash` 与发布页的 SHA-256 对照。
+
+![真实窗口轮播：画布、手搓课与 RS 反解](docs/demo.gif)
+
+[画布原图](docs/screen.png) · [手搓课](docs/tutor.png) · [纠错过程](docs/repair.png)
 
 **离线制作、拆解和修复二维码的 Windows 桌面工作站。** 使用 C++20 和 Qt 6 构建，界面为简体中文，不依赖浏览器或云服务。
 
@@ -23,7 +33,7 @@ An offline QR and barcode workbench for Windows x64. Draw individual modules, in
 
 ## 从源码构建
 
-发布内容为 **Desktop 2 源码**，不含第三方二进制或本地工程。使用 Windows x64、[MSYS2](https://www.msys2.org/) UCRT64、Windows 版 Python 3 和 PowerShell。在 MSYS2 UCRT64 终端安装依赖：
+Git 仓库只包含源码、文档和演示素材，二进制发布包在 Releases。使用 Windows x64、[MSYS2](https://www.msys2.org/) UCRT64、Windows 版 Python 3 和 PowerShell。在 MSYS2 UCRT64 终端安装依赖：
 
 ```bash
 pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,binutils,qt6-base,qt6-multimedia,qt6-multimedia-wmf,zint,zxing-cpp,lua,sqlite,nsis}

@@ -6,5 +6,9 @@
  int start=w.jobs.size();for(int k=0;k<2;k++){QString dir=tmp.path()+"/"+QString::number(k);QDir().mkpath(dir);put(dir+"/job.json",R"({"input":["ONE","TWO","THREE"],"kind":0})");put(dir+"/progress","1");w.addJob(dir);if(w.jobs.size()>start+k)w.launchJob(w.jobs.last());}w.workers.waitForDone();check(w.jobs.size()==start+2&&w.jobs.last()->state==3&&readCode(QImage(tmp.path()+"/1/000002.png"))=="TWO"&&!QFileInfo::exists(tmp.path()+"/0/000001.png"),"parallel checkpoint recovery");
  for(int k=0;k<12;k++){auto g=generate(text[k],k);int sum=0;for(auto part:Lab::scanTrace(g,0).split(' '))sum+=part.toInt();check(sum==g.w&&sum>0&&!Lab::reverse(g).isEmpty(),"scanline "+names[k]);}
  auto click=[&](QString name){for(auto b:QApplication::activeModalWidget()->findChildren<QPushButton*>())if(b->text()==name){b->click();return true;}return false;};int before=w.tabs->count();w.script->setPlainText("for i=1,2 do\n qr('DBG' .. i)\nend");QTimer::singleShot(1,&w,[&]{click("单步");click("继续");QApplication::activeModalWidget()->close();});w.debugger();check(w.tabs->count()==before+2,"Lua stepping");QTimer::singleShot(1,&w,[&]{click("运行勾选的当前项");if(QApplication::activeModalWidget())QApplication::activeModalWidget()->close();});w.manager();check(w.tabs->count()==before+6,"Lua plugin");
+ if(QCoreApplication::arguments().contains("--screens")){
+  auto shot=[&](QString file,int row){QTimer::singleShot(250,&w,[=]{auto dlg=QApplication::activeModalWidget();if(!dlg)return;if(auto list=dlg->findChild<QListWidget*>())list->setCurrentRow(row);dlg->grab().save(dataDir+"/"+file+".png");dlg->close();});};
+  shot("tutor",11);Lab::lesson(&w,"Hello",[](Grid){});shot("repair",0);Lab::decoder(&w);
+ }
  log<<QString("Camera devices detected: %1").arg(QMediaDevices::videoInputs().size());
 }

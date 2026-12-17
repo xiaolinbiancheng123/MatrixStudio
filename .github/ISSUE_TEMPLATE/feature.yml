@@ -1,0 +1,15 @@
+name: 功能建议 / Feature request
+description: 分享实际使用场景 / Suggest an improvement
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 想解决什么问题？ / What is the use case?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 希望如何操作？ / How should it work?
+    validations:
+      required: true

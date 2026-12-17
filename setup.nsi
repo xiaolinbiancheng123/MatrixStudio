@@ -1,4 +1,5 @@
 Unicode true
+Icon "docs\matrix.ico"
 Name "Matrix Studio Desktop 2"
 OutFile "MatrixStudio-Setup.exe"
 RequestExecutionLevel user
@@ -12,7 +13,7 @@ LoadLanguageFile "${NSISDIR}\Contrib\Language files\SimpChinese.nlf"
 Section "桌面工作站（当前用户）"
 SectionIn RO
 SetOutPath "$INSTDIR"
-File /r /x portable.ini /x TestOutput /x Data "Portable\*.*"
+File /r /x icon.o /x portable.ini /x TestOutput /x Data "Portable\*.*"
 WriteUninstaller "$INSTDIR\Uninstall.exe"
 CreateShortcut "$SMPROGRAMS\Matrix Studio Desktop 2.lnk" "$INSTDIR\MatrixStudio.exe"
 WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MatrixStudioDesktop2" "DisplayName" "Matrix Studio Desktop 2"

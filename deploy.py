@@ -10,4 +10,4 @@ for f in files:
   seen.add(name);src=next((x/name for x in (s/'bin',g) if (x/name).exists()),None)
   if src:shutil.copy2(src,d/name);files.append(d/name)
   elif not (P(os.environ['SystemRoot'])/'System32'/name).exists():missing.add(name)
-print('Missing',missing);print('DLL count',len(files));(d/'portable.ini').write_text('portable=1');(d/'qt.conf').write_text('[Paths]\nPlugins=.\n');shutil.copytree(s/'share/licenses',d/'Licenses',dirs_exist_ok=True);raise SystemExit(int(bool(missing)))
+shutil.copy2('LICENSE',d/'LICENSE.txt');shutil.copy2('THIRD_PARTY.md',d/'THIRD_PARTY.md');print('Missing',missing);print('DLL count',len(files));(d/'portable.ini').write_text('portable=1');(d/'qt.conf').write_text('[Paths]\nPlugins=.\n');shutil.copytree(s/'share/licenses',d/'Licenses',dirs_exist_ok=True);raise SystemExit(int(bool(missing)))
