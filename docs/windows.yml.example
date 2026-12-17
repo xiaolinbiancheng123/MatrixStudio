@@ -1,0 +1,52 @@
+name: Windows x64
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: msys2/setup-msys2@v2
+        id: msys
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-binutils
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-multimedia
+            mingw-w64-ucrt-x86_64-qt6-multimedia-wmf
+            mingw-w64-ucrt-x86_64-zint
+            mingw-w64-ucrt-x86_64-zxing-cpp
+            mingw-w64-ucrt-x86_64-lua
+            mingw-w64-ucrt-x86_64-sqlite
+            mingw-w64-ucrt-x86_64-nsis
+      - name: Build, test and package
+        shell: pwsh
+        run: |
+          $env:MATRIX_SDK='${{ steps.msys.outputs.msys2-location }}\ucrt64'
+          $env:Path="$env:MATRIX_SDK\bin;$env:Path"
+          powershell -NoProfile -File ci.ps1 -OutputDirectory build/ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MatrixStudio-Windows-x64
+          if-no-files-found: error
+          path: |
+            build/ci/MatrixStudio-Portable.zip
+            build/ci/MatrixStudio-Setup.exe
+            build/ci/test.txt
+            build/ci/SHA256SUMS.txt
