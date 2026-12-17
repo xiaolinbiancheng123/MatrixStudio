@@ -1,7 +1,7 @@
 import pathlib as p,subprocess as sp,shutil,re,os
 P=p.Path;d=P('Portable');g=P(shutil.which('g++')).parent;s=P(os.environ.get('MATRIX_SDK',g.parent))
 files=[d/'MatrixStudio.exe'] if (d/'MatrixStudio.exe').exists() else [s/'bin'/x for x in ['Qt6Core.dll','Qt6Gui.dll','Qt6Widgets.dll','Qt6Multimedia.dll','libZXing.dll','libzint.dll']]
-for plug in ['platforms/qwindows.dll','imageformats/qjpeg.dll','multimedia/windowsmediaplugin.dll']:
+for plug in ['tls/qschannelbackend.dll','platforms/qwindows.dll','imageformats/qjpeg.dll','multimedia/windowsmediaplugin.dll']:
  f=d/plug;f.parent.mkdir(exist_ok=True);shutil.copy2(s/'share/qt6/plugins'/plug,f);files.append(f)
 seen=set();missing=set()
 for f in files:

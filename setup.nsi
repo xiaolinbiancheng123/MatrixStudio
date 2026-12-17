@@ -1,6 +1,6 @@
 Unicode true
 Icon "docs\matrix.ico"
-Name "Matrix Studio Desktop 2"
+Name "Matrix Studio Desktop 2.2.0"
 OutFile "MatrixStudio-Setup.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\MatrixStudioDesktop2"
@@ -16,7 +16,7 @@ SetOutPath "$INSTDIR"
 File /r /x icon.o /x portable.ini /x TestOutput /x Data "Portable\*.*"
 WriteUninstaller "$INSTDIR\Uninstall.exe"
 CreateShortcut "$SMPROGRAMS\Matrix Studio Desktop 2.lnk" "$INSTDIR\MatrixStudio.exe"
-WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MatrixStudioDesktop2" "DisplayName" "Matrix Studio Desktop 2"
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MatrixStudioDesktop2" "DisplayName" "Matrix Studio Desktop 2.2.0"
 WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MatrixStudioDesktop2" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
 SectionEnd
 Section /o "添加 .mstudio 打开方式"
